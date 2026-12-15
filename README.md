@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Personal Daily Dashboard — first implementation
 
 This starter implements the approved first-semester scope:
@@ -166,3 +167,6 @@ These weather buffers are transparent project rules, not predictions made by NOA
 - NOAA forecasts the configured weather point, not every segment of the route.
 - Weather buffers are simple rules for the class prototype, not guaranteed travel-time predictions.
 - This version is a local development app, not a deployed public service.
+=======
+# Personal-Dashboard-Automation
+>>>>>>> e3dc7a760e9260c6725291c08e6c855235afe417
