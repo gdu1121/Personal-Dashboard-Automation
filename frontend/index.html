@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" data-time-zone="{{ time_zone }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Daily Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="dashboard">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">YOUR DAY, AT A GLANCE</p>
+                <h1>Personal Daily Dashboard</h1>
+                <p id="current-date" class="muted">Connect to the backend to load today's date.</p>
+            </div>
+            <div class="clock-card">
+                <span class="muted">Current time</span>
+                <strong id="current-time">--:--</strong>
+            </div>
+        </header>
+
+        <section class="panel">
+            <h2>Plan your commute</h2>
+            <p class="muted">Enter where you're leaving from and when you need to arrive.</p>
+            <form id="commute-form">
+                <label>
+                    Starting location
+                    <input id="origin" name="origin" placeholder="Enter starting address" required>
+                </label>
+                <label>
+                    Destination
+                    <input id="destination" name="destination" placeholder="Enter destination address" required>
+                </label>
+                <div class="form-row">
+                    <label>
+                        Arrival date and time
+                        <input id="arrival-time" name="arrival_time" type="datetime-local" required>
+                        <span id="time-zone-label" class="small muted"></span>
+                    </label>
+                    <label>
+                        Transportation
+                        <select id="travel-mode" name="travel_mode">
+                            <option value="DRIVE">Driving</option>
+                            <option value="TRANSIT">Public transportation</option>
+                            <option value="WALK">Walking</option>
+                            <option value="BICYCLE">Bicycle</option>
+                        </select>
+                    </label>
+                </div>
+                <button id="submit-button" type="submit">Build my commute plan</button>
+            </form>
+            <p id="status-message" class="status" role="status"></p>
+        </section>
+
+        <section class="results-grid">
+            <article class="panel">
+                <p class="eyebrow">WEATHER FORECAST</p>
+                <h2 id="weather-description">Waiting for forecast</h2>
+                <p id="weather-location" class="muted">Destination weather</p>
+                <div class="weather-details">
+                    <div><span class="muted">Temperature</span><strong id="temperature">--</strong></div>
+                    <div><span class="muted">Chance of precipitation</span><strong id="precipitation">--</strong></div>
+                    <div><span class="muted">Wind</span><strong id="wind">--</strong></div>
+                </div>
+                <p id="forecast-time" class="small muted"></p>
+            </article>
+
+            <article class="panel">
+                <p class="eyebrow">COMMUTE ESTIMATE</p>
+                <h2 id="commute-duration">-- minutes</h2>
+                <p class="muted">Estimated route duration</p>
+                <div class="metric-row"><span>Typical travel time</span><strong id="normal-duration">--</strong></div>
+                <div class="metric-row"><span>Traffic delay</span><strong id="traffic-delay">--</strong></div>
+                <div class="metric-row"><span>Weather buffer</span><strong id="weather-buffer">--</strong></div>
+                <p id="traffic-estimate-note" class="small muted"></p>
+            </article>
+        </section>
+
+        <section class="panel recommendation-panel">
+            <p class="eyebrow">AUTOMATED RECOMMENDATION</p>
+            <h2 id="departure-time">Your departure time will appear here.</h2>
+            <p id="recommendation-text" class="muted">Submit your commute details to combine the weather and route information.</p>
+            <ul id="weather-reasons"></ul>
+            <p id="total-time" class="total-time"></p>
+        </section>
+
+        <footer>
+            <p>Weather: National Weather Service (NOAA) · Routes: Google Maps Platform</p>
+            <p class="small muted">Forecasts and route estimates can change. Always check conditions before traveling.</p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
