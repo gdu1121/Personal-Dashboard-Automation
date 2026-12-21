@@ -34,6 +34,21 @@ def health():
     })
 
 
+@app.get("/api/date")
+def current_date():
+    try:
+        timezone = ZoneInfo(config.TIME_ZONE)
+    except ZoneInfoNotFoundError:
+        return jsonify({"error": f"Unknown time zone: {config.TIME_ZONE}"}), 500
+
+    current_time = datetime.now(timezone)
+    return jsonify({
+        "current_date": current_time.strftime("%A, %B %d, %Y"),
+        "current_time": current_time.strftime("%I:%M %p").lstrip("0"),
+        "time_zone": config.TIME_ZONE,
+    })
+
+
 @app.post("/api/dashboard")
 def dashboard():
     data = request.get_json(silent=True)

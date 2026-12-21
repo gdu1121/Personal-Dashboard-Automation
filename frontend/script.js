@@ -7,6 +7,21 @@ function setText(id, value) {
     document.getElementById(id).textContent = value;
 }
 
+async function loadBackendDate() {
+    try {
+        const response = await fetch("/api/date");
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load the backend date.");
+        }
+        setText("current-date", data.current_date);
+    } catch (error) {
+        setText("current-date", error.message || "Unable to load today's date.");
+    }
+}
+
+loadBackendDate();
+
 function formatDateTime(value) {
     return new Date(value).toLocaleString([], {
         weekday: "short",
