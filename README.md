@@ -113,6 +113,11 @@ Open:
 http://127.0.0.1:5000
 ```
 
+After submitting a commute plan, the dashboard refreshes route and weather
+information every five minutes while the page is visible. Live refresh stops
+when an update can no longer be calculated (for example, if the selected arrival
+time has passed); submit a new future arrival time to resume updates.
+
 Enter a starting address, destination, and arrival time, then press **Build my commute plan**.
 Arrival times, the clock, and displayed results use the configured `TIME_ZONE`,
 regardless of the computer's browser time zone. A nonexistent local time during

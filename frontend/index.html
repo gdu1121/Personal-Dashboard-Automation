@@ -20,6 +20,28 @@
             </div>
         </header>
 
+        <section class="panel task-panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">TASK TRACKER</p>
+                    <h2>Tasks &amp; deadlines</h2>
+                </div>
+            </div>
+            <form id="task-form" class="task-form">
+                <label>
+                    Task
+                    <input id="task-name" name="task" placeholder="What needs to be done?" maxlength="120" required>
+                </label>
+                <label>
+                    Due date and time
+                    <input id="task-due" name="due" type="datetime-local" required>
+                </label>
+                <button type="submit">Add task</button>
+            </form>
+            <p id="task-status" class="status" role="status"></p>
+            <div id="task-list" class="task-list" aria-live="polite"></div>
+        </section>
+
         <section class="panel">
             <h2>Plan your commute</h2>
             <p class="muted">Enter where you're leaving from and when you need to arrive.</p>
@@ -81,6 +103,7 @@
             <p class="eyebrow">AUTOMATED RECOMMENDATION</p>
             <h2 id="departure-time">Your departure time will appear here.</h2>
             <p id="recommendation-text" class="muted">Submit your commute details to combine the weather and route information.</p>
+            <p id="live-update-status" class="small muted">Live travel updates begin after you submit a trip.</p>
             <ul id="weather-reasons"></ul>
             <p id="total-time" class="total-time"></p>
         </section>
